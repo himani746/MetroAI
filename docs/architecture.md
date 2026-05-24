@@ -131,3 +131,26 @@ See [ml-optimization.md](./ml-optimization.md) for optimizer details.
 | Worker | Docker (separate container) |
 | Database | PostgreSQL |
 | Cache | Redis |
+| Reverse Proxy | Nginx (`docker/nginx.conf`) |
+
+### Production Docker Setup
+
+Production uses two compose files layered together:
+
+```bash
+docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+```
+
+`docker-compose.prod.yml` applies production overrides:
+- All internal ports (DB, Redis, API, Flower) are closed to the host — traffic flows through Nginx only
+- Nginx listens on ports 80 and 443 with SSL via Let's Encrypt
+- Resource limits: API capped at 1 CPU / 1 GB RAM; Worker at 2 CPU / 2 GB RAM (ML inference is CPU-heavy)
+- All services set to `restart: always`
+
+### Nginx
+
+`docker/nginx.conf` handles:
+- Rate limiting: 100 req/min on `/api/`, 20 req/min on `/api/v1/auth/`
+- WebSocket upgrade headers for `/ws/` routes (1-hour read/send timeout)
+- Gzip compression for JSON and JS responses
+- Health check endpoint (`/api/v1/health`) bypasses rate limiting

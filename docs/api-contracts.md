@@ -1166,7 +1166,7 @@ Marks an alert as resolved.
 > The contracts below are frozen and stable for frontend integration.
 
 ### POST /admin/approve-headway
-Applies an AI-recommended headway to the live system.
+Applies an AI-recommended headway to the live system. Also sets the active train count in the simulation.
 
 **Auth:** Admin only
 
@@ -1174,6 +1174,7 @@ Applies an AI-recommended headway to the live system.
 ```json
 {
   "headway_minutes": 5,
+  "trains_required": 12,
   "reason": "AI recommendation approved for evening peak"
 }
 ```
@@ -1181,6 +1182,7 @@ Applies an AI-recommended headway to the live system.
 | Field | Type | Rules |
 |-------|------|-------|
 | headway_minutes | integer | 3–15 |
+| trains_required | integer | 1–50, default 6 |
 | reason | string | optional, audit log entry |
 
 **Response 200**
@@ -1188,8 +1190,26 @@ Applies an AI-recommended headway to the live system.
 {
   "success": true,
   "headway_minutes": 5,
+  "trains_required": 12,
   "applied_at": "2025-01-15T17:00:00Z",
   "applied_by": "Arjun Nair"
+}
+```
+
+---
+
+### POST /admin/reject-headway
+Rejects the current AI headway recommendation and broadcasts a rejection event to the admin dashboard channel.
+
+**Auth:** Admin only
+
+**Request** — No body required.
+
+**Response 200**
+```json
+{
+  "success": true,
+  "rejected_by": "Arjun Nair"
 }
 ```
 
@@ -1638,6 +1658,7 @@ All 25 Blue Line stations in order (sequence_order 0–24):
 | POST | /alerts | Operator+ | Phase 4 |
 | PATCH | /alerts/{id}/resolve | Operator+ | Phase 4 |
 | POST | /admin/approve-headway | Admin | Phase 4 |
+| POST | /admin/reject-headway | Admin | Phase 4 |
 | POST | /admin/trigger-forecast | Admin | Phase 4 |
 | GET | /admin/system-status | Admin | Phase 4 |
 | WS | /ws/live-trains | Public | Phase 6 |

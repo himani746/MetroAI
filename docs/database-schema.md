@@ -46,11 +46,11 @@ All tables use PostgreSQL. Timestamps are UTC.
 | direction | VARCHAR(20) | NOT NULL |
 | occupancy_percent | INTEGER | NOT NULL, default `0`, 0–100 |
 | status | VARCHAR(20) | NOT NULL, default `'at_station'` |
-| last_updated | TIMESTAMPTZ | NOT NULL, default `now()` |
+| last_updated | TIMESTAMPTZ | nullable |
 
 `direction` ∈ `{ 'aluva', 'tripunithura' }`  
 `status` ∈ `{ 'moving', 'at_station', 'out_of_service' }`  
-Fleet size: 25 trains (`KM-101` … `KM-125`).
+Max fleet size: 25 trains. Default operational simulation starts with 6 trains (`KM-101`, `KM-103`, `KM-105`, `KM-202`, `KM-204`, `KM-206`).
 
 ---
 
@@ -65,7 +65,7 @@ Fleet size: 25 trains (`KM-101` … `KM-125`).
 | scheduled_departure | TIMESTAMPTZ | NOT NULL |
 | actual_arrival | TIMESTAMPTZ | nullable |
 | actual_departure | TIMESTAMPTZ | nullable |
-| delay_minutes | FLOAT | nullable |
+| delay_minutes | NUMERIC(5,2) | NOT NULL, default `0.0` |
 | created_at | TIMESTAMPTZ | NOT NULL, default `now()` |
 
 ---
@@ -110,8 +110,12 @@ UNIQUE constraint on `(prediction_date, hour)` — upserted on each forecast run
 | Column | Type | Constraints |
 |--------|------|-------------|
 | id | SERIAL | PRIMARY KEY |
+| station_id | INTEGER | NOT NULL, FK → stations(id) |
 | recorded_at | TIMESTAMPTZ | NOT NULL |
-| station_id | INTEGER | FK → stations(id) |
 | passenger_count | INTEGER | NOT NULL |
-| event_impact_level | INTEGER | NOT NULL, default `0` |
-| created_at | TIMESTAMPTZ | NOT NULL, default `now()` |
+| direction | VARCHAR(20) | NOT NULL |
+| source | VARCHAR(20) | NOT NULL, default `'actual'` |
+
+`direction` ∈ `{ 'aluva', 'tripunithura' }`  
+`source` ∈ `{ 'actual', 'predicted' }`  
+Composite index on `(station_id, recorded_at)` for time-range queries.

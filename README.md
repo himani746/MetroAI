@@ -80,7 +80,8 @@ python ml/run_date_prediction.py
 
 | Parameter | Value |
 |-----------|-------|
-| Fleet size | 25 trains |
+| Fleet size | 25 trains (max) |
+| Default simulation trains | 6 |
 | Capacity per train | 975 passengers |
 | Min headway | 3 min |
 | Max headway | 15 min |

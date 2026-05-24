@@ -20,9 +20,11 @@
 | Parameter | Value | Notes |
 |-----------|-------|-------|
 | `ML_TRAIN_CAPACITY` | 975 | Seated + standing per Kochi Metro train |
-| `ML_MAX_FLEET` | 25 | Total Kochi Metro fleet size |
+| `ML_MAX_FLEET` | 25 | Maximum Kochi Metro fleet size (hard cap) |
 | `ML_MIN_HEADWAY` | 3 min | Safety / rolling stock minimum |
 | `ML_MAX_HEADWAY` | 15 min | Service level agreement maximum |
+
+> The simulation starts with **6 trains** by default. The admin can scale this up to 25 via `POST /admin/approve-headway` (`trains_required` field), which writes the target count to Redis key `system:active_train_count`.
 
 ### Formula
 
@@ -71,6 +73,14 @@ headway         = clamp(raw_headway, MIN_HEADWAY, MAX_HEADWAY)
 | 3 | Major festival |
 | 4 | Very high impact |
 | 5 | Exceptional (Onam, Thiruvonam) |
+
+---
+
+## Runtime CSV Dependency
+
+The LSTM predictor (`app/ml/predictor.py`) reads `metro_data_with_events.csv` at inference time to build the seed window for recursive forecasting. The file must be present at the path `metro_data_with_events.csv` **relative to the working directory** when the backend process starts.
+
+In Docker, the working directory is `/app`, so the file must be present at `/app/metro_data_with_events.csv`. Ensure it is copied into the image or mounted as a volume.
 
 ---
 
