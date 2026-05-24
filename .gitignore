@@ -22,8 +22,12 @@ env/
 backend/ml_assets/*.h5
 backend/ml_assets/*.pkl
 backend/ml_assets/*.keras
+# ML dataset — needed at runtime by the backend Docker image
+!backend/metro_data_with_events.csv
 
 # ── Alembic ───────────────────────────────────────────────────
+# Keep the initial schema migration — required for deployment
+!backend/alembic/versions/001_initial_schema.py
 backend/alembic/versions/*.py
 
 # ── Testing ───────────────────────────────────────────────────

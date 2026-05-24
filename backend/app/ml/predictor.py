@@ -17,8 +17,8 @@ settings = get_settings()
 # Operational hours — metro runs 06:00–23:00
 OPERATIONAL_HOURS = range(6, 24)
 
-# Path to the dataset used for seed window construction
-_CSV_PATH = "metro_data_with_events.csv"
+# Path to the dataset — resolved from config (ML_CSV_PATH env var, default /app/metro_data_with_events.csv)
+_CSV_PATH = settings.ml_csv_path
 
 
 def _run_day_forecast(

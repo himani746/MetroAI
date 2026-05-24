@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     # ── ML ────────────────────────────────────────────────────────────────────
     ml_model_path: str = "/app/ml_assets/metro_lstm_model_v3.h5"
     ml_scaler_path: str = "/app/ml_assets/scaler_v3.pkl"
+    ml_csv_path: str = "/app/metro_data_with_events.csv"
     ml_train_capacity: int = 975   # Kochi Metro: ~975 pax/train (seated + standing)
     ml_max_fleet: int = 25         # Total Kochi Metro fleet size
     ml_min_headway: int = 3
