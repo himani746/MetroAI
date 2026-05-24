@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables — NEVER commit
+.env
+*.env
+
+# ML artifacts — managed separately (S3/DVC)
+ml_assets/*.h5
+ml_assets/*.pkl
+ml_assets/*.keras
+
+# Alembic
+alembic/versions/*.py
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+logs/

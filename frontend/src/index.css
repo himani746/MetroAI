@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Token Layer ─────────────────────────────────────── */
+:root {
+  /* Light mode surfaces */
+  --surface-base:    #F4EFE6;
+  --surface-raised:  #FEFCF6;
+  --surface-overlay: #FEFCF6;
+  --surface-border:  #D6E0E2;
+
+  /* Light mode ink */
+  --ink-primary:   #162A2C;
+  --ink-secondary: #3d5254;
+  --ink-muted:     #686867;
+
+  /* Brand */
+  --brand:        #5E6C5B;
+  --brand-hover:  #4a5548;
+  --brand-subtle: rgba(94, 108, 91, 0.12);
+
+  /* Scrollbar */
+  --scrollbar-track: #ede8df;
+  --scrollbar-thumb: #c5cec3;
+}
+
+.dark {
+  --surface-base:    #0d1b1e;
+  --surface-raised:  #132025;
+  --surface-overlay: #1a2c31;
+  --surface-border:  #243338;
+
+  --ink-primary:   #e8f0f1;
+  --ink-secondary: #9bbcc0;
+  --ink-muted:     #5e7e83;
+
+  --brand:        #7a9477;
+  --brand-hover:  #91ae8e;
+  --brand-subtle: rgba(122, 148, 119, 0.15);
+
+  --scrollbar-track: #132025;
+  --scrollbar-thumb: #2a3f45;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-base text-ink-primary font-sans;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3 { @apply font-display tracking-tight; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Remove default focus for mouse users */
+  :focus:not(:focus-visible) { outline: none; }
+}
+
+/* ─── Component Layer ────────────────────────────────────────── */
+@layer components {
+  /* Card base */
+  .card {
+    @apply bg-surface-raised border border-surface-border rounded-2xl;
+  }
+
+  /* Status indicators */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-surface-border rounded animate-pulse;
+  }
+
+  /* Data label pattern */
+  .data-label {
+    @apply text-2xs font-mono uppercase tracking-widest text-ink-muted;
+  }
+
+  /* Number display */
+  .data-value {
+    @apply font-display text-2xl font-bold text-ink-primary tabular-nums;
+  }
+}
+
+/* ─── Utility Layer ──────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Brand gradient text */
+  .text-brand-gradient {
+    background: linear-gradient(135deg, var(--brand) 0%, #8fa88c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass morphism surface */
+  .glass {
+    background: rgba(254, 252, 246, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .dark .glass {
+    background: rgba(19, 32, 37, 0.8);
+  }
+
+  /* Scrollable area */
+  .scroll-area {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* No scrollbar but still scrollable */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

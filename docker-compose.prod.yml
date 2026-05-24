@@ -1,0 +1,43 @@
+# Production overrides — used with: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+services:
+
+  db:
+    restart: always
+    ports: []                  # No external DB exposure in production
+
+  redis:
+    restart: always
+    ports: []                  # No external Redis exposure in production
+
+  api:
+    restart: always
+    ports: []                  # Traffic flows through nginx only
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+
+  worker:
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"          # ML inference is CPU-heavy
+          memory: 2G
+
+  beat:
+    restart: always
+
+  flower:
+    ports: []                  # Flower not exposed externally in production
+
+  nginx:
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/proxy_params.conf:/etc/nginx/proxy_params.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro   # SSL certificates
